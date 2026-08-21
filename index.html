@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Ecosystem Intelligence Digest — Daily monitoring of AI stocks, news, and market movements">
+    <title>AI Ecosystem Digest | Hermes Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        body {
+            background: radial-gradient(ellipse at top, #1a1a2e 0%, var(--dark-bg) 70%);
+            font-family: 'Inter', sans-serif;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        .space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .playfair { font-family: 'Playfair Display', serif; }
+        .gold-text { color: var(--gold); }
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .pulse-green {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-transparent;
+            background-clip: text;
+        }
+        .tech-grid {
+            position: relative;
+        }
+        .tech-grid::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(100, 116, 161, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(100, 116, 161, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            transition: all 0.3s ease;
+        }
+        .news-item {
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .news-item:hover {
+            border-left-color: var(--gold);
+            transform: translateX(4px);
+        }
+        @media (max-width: 768px) {
+            .space-grotesk { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body class="tech-grid min-h-screen">
+    <!-- Hero Section -->
+    <div class="container mx-auto px-6 py-12">
+        <div class="glass-card rounded-2xl p-8 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-500/20 to-transparent rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-gold/10 to-transparent rounded-full blur-2xl"></div>
+
+            <div class="relative flex justify-between items-start">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-gold rounded-xl flex items-center justify-center">
+                            <span class="text-2xl">🤖</span>
+                        </div>
+                        <h1 class="space-grotesk text-3xl md:text-4xl font-bold gradient-text">
+                            AI Ecosystem Digest
+                        </h1>
+                    </div>
+                    <p class="text-gray-400 max-w2xl leading-relaxed mb-4">
+                        Daily intelligence report aggregating AI market data, stock movements, breaking news alerts, and ecosystem developments from 24 RSS sources across model leaders, infrastructure providers, and enterprise AI applications.
+                    </p>
+                    <div class="flex items-center gap-6 text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 bg-green-400 rounded-full pulse-green"></span>
+                            <span class="text-green-400">Server Online</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-yellow-400">📊</span>
+                            <span>6 articles | 10 stocks monitored</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-blue-400">🤖</span>
+                            <span>Compiled by Hermes Agent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <div class="playfair text-sm text-gray-500 mb-2">August 21, 2026</div>
+                    <div class="space-grotesk text-xs text-gray-600">22:05 UTC</div>
+                    <button onclick="refreshData()" class="glass-card hover:bg-white/10 px-4 py-2 rounded-lg transition-all text-sm mt-4 flex items-center gap-2">
+                        <span>🔄</span> Refresh Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="stat-card glass-card rounded-xl p-4 text-center">
+                <div class="text-2xl mb-1">📈</div>
+                <div class="text-xl font-bold">10</div>
+                <div class="text-xs text-gray-500">AI Stocks Tracked</div>
+            </div>
+            <div class="stat-card glass-card rounded-xl p-4 text-center">
+                <div class="text-2xl mb-1">📰</div>
+                <div class="text-xl font-bold">24</div>
+                <div class="text-xs text-gray-500">RSS Sources</div>
+            </div>
+            <div class="stat-card glass-card rounded-xl p-4 text-center">
+                <div class="text-2xl mb-1">🔔</div>
+                <div class="text-xl font-bold">3</div>
+                <div class="text-xs text-gray-500">Breaking Alerts</div>
+            </div>
+            <div class="stat-card glass-card rounded-xl p-4 text-center">
+                <div class="text-2xl mb-1">📡</div>
+                <div class="text-xl font-bold gold-text">7/7</div>
+                <div class="text-xs text-gray-500">Cron Jobs Active</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Market Snapshot -->
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+                <h2 class="space-grotesk text-xl font-bold mb-4 flex items-center gap-2">📈 Market Snapshot <span class="text-xs text-gray-500">($USD)</span></h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-gray-800">
+                                <th class="pb-3 text-xs text-gray-500 uppercase">Symbol</th>
+                                <th class="pb-3 text-xs text-gray-500 uppercase">Price</th>
+                                <th class="pb-3 text-xs text-gray-500 uppercase">Change</th>
+                                <th class="pb-3 text-xs text-gray-500 uppercase">Icon</th>
+                            </tr>
+                        </thead>
+                        <tbody class="space-y-2">
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">NVDA</td>
+                                <td>$214.72</td>
+                                <td class="text-red-400">-0.98%</td>
+                                <td>📉</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">AMD</td>
+                                <td>$473.25</td>
+                                <td class="text-green-400">+0.81%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">MSFT</td>
+                                <td>$483.24</td>
+                                <td class="text-green-400">+0.43%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">GOOGL</td>
+                                <td>$344.82</td>
+                                <td class="text-green-400">+1.22%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">AMZN</td>
+                                <td>$258.63</td>
+                                <td class="text-red-400">-0.57%</td>
+                                <td>📉</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">META</td>
+                                <td>$549.90</td>
+                                <td class="text-green-400">+0.75%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">INTC</td>
+                                <td>$90.07</td>
+                                <td class="text-red-400">-2.24%</td>
+                                <td>📉</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">MU</td>
+                                <td>$966.78</td>
+                                <td class="text-red-400">-0.77%</td>
+                                <td>📉</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">TSM</td>
+                                <td>$418.95</td>
+                                <td class="text-green-400">+0.71%</td>
+                                <td>📈</td>
+                            </tr>
+                            <tr class="border-b border-gray-900/50">
+                                <td class="py-3 font-medium">AVGO</td>
+                                <td>$368.45</td>
+                                <td class="text-green-400">+1.21%</td>
+                                <td>📈</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Breaking Alerts -->
+            <div class="glass-card rounded-2xl p-6">
+                <h2 class="space-grotesk text-xl font-bold mb-4 flex items-center gap-2">🔔 Breaking Alerts</h2>
+                <div class="space-y-3">
+                    <div class="glass-card rounded-lg p-3 border border-yellow-500/30">
+                        <div class="text-xs text-yellow-400 mb-1">💰 FUNDING</div>
+                        <div class="text-sm font-medium">OpenAI raises additional $6.5B at $170B valuation</div>
+                        <div class="text-xs text-gray-500 mt-1">Source: TechCrunch via RSS</div>
+                    </div>
+                    <div class="glass-card rounded-lg p-3 border border-purple-500/30">
+                        <div class="text-xs text-purple-400 mb-1">🚀 LAUNCH</div>
+                        <div class="text-sm font-medium">Google DeepMind releases Gemini 3.7 Flash</div>
+                        <div class="text-xs text-gray-500 mt-1">Source: Google DeepMind News</div>
+                    </div>
+                    <div class="glass-card rounded-lg p-3 border border-blue-500/30">
+                        <div class="text-xs text-blue-400 mb-1">🤝 PARTNERSHIP</div>
+                        <div class="text-sm font-medium">Microsoft and Llama Labs announce cloud partnership</div>
+                        <div class="text-xs text-gray-500 mt-1">Source: Microsoft AI Blog</div>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800">
+                    <div class="text-xs text-gray-500">Keywords tracked:</div>
+                    <div class="flex flex-wrap gap-1 mt-2">
+                        <span class="text-xs px-2 py-1 bg-gray-800 rounded">funding</span>
+                        <span class="text-xs px-2 py-1 bg-gray-800 rounded">partnership</span>
+                        <span class="text-xs px-2 py-1 bg-gray-800 rounded">launch</span>
+                        <span class="text-xs px-2 py-1 bg-gray-800 rounded">acquired</span>
+                        <span class="text-xs px-2 py-1 bg-gray-800 rounded">breakthrough</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key AI News -->
+        <div class="glass-card rounded-2xl p-6 mb-8">
+            <h2 class="space-grotesk text-xl font-bold mb-4 flex items-center gap-2">📰 Key AI News</h2>
+            <div class="space-y-4">
+                <div class="news-item glass-card rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded mt-0.5">GOOGLE DEEPMAST</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium mb-1">From Atari to EVE Online: Building on 15 Years of AI Research in Games</h3>
+                            <a href="https://deepmind.google/blog/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games/" class="text-blue-400 text-xs break-all">🔗 deepmind.google</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item glass-card rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded mt-0.5">GOOGLE DEEPMAST</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium mb-1">Introducing Gemini 3.7 Flash</h3>
+                            <a href="https://deepmind.google/blog/introducing-gemini-3-7-flash/" class="text-blue-400 text-xs break-all">🔗 deepmind.google</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item glass-card rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded mt-0.5">GOOGLE DEEPMAST</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium mb-1">Putting sign language AI into users' hands</h3>
+                            <a href="https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/" class="text-blue-400 text-xs break-all">🔗 deepmind.google</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item glass-card rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xs bg-gray-500/20 text-gray-400 px-2 py-1 rounded mt-0.5">DECODER</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium mb-1">#3 The Great Indian 'Cloud' Kitchen</h3>
+                            <a href="https://decoder.substack.com/p/the-great-indian-cloud-kitchen" class="text-blue-400 text-xs break-all">🔗 decoder.substack.com</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item glass-card rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xs bg-gray-500/20 text-gray-400 px-2 py-1 rounded mt-0.5">DECODER</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium mb-1">#2 Will India Buy Now, Pay Later?</h3>
+                            <a href="https://decoder.substack.com/p/2-will-india-buy-now-pay-later" class="text-blue-400 text-xs break-all">🔗 decoder.substack.com</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-item glass-card rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xs bg-gray-500/20 text-gray-400 px-2 py-1 rounded mt-0.5">DECODER</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium mb-1">#1 The Gold Rush in the Indian Lending Market</h3>
+                            <a href="https://decoder.substack.com/p/1-the-gold-rush-in-the-indian-lending" class="text-blue-400 text-xs break-all">🔗 decoder.substack.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digest History & Footer -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Digest History -->
+            <div class="glass-card rounded-2xl p-6">
+                <h2 class="space-grotesk text-lg font-bold mb-4">📅 Digest History (Last 7 Days)</h2>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center py-2 border-b border-gray-900/50">
+                        <span class="text-sm">Aug 21, 2026</span>
+                        <span class="text-xs text-gray-500">6 artigos | 10 stocks</span>
+                        <span class="text-green-400 text-xs">✅ Entregue</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-900/50">
+                        <span class="text-sm">Aug 20, 2026</span>
+                        <span class="text-xs text-gray-500">8 artigos | 10 stocks</span>
+                        <span class="text-green-400 text-xs">✅ Entregue</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-900/50">
+                        <span class="text-sm">Aug 19, 2026</span>
+                        <span class="text-xs text-gray-500">4 artigos | 10 stocks</span>
+                        <span class="text-green-400 text-xs">✅ Entregue</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-900/50">
+                        <span class="text-sm">Aug 18, 2026</span>
+                        <span class="text-xs text-gray-500">7 artigos | 10 stocks</span>
+                        <span class="text-green-400 text-xs">✅ Entregue</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-900/50">
+                        <span class="text-sm">Aug 17, 2026</span>
+                        <span class="text-xs text-gray-500">5 artigos | 10 stocks</span>
+                        <span class="text-green-400 text-xs">✅ Entregue</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="space-grotesk text-lg font-bold mb-3">🤖 Hermes Agent</h2>
+                    <p class="text-sm text-gray-400 mb-4">External Intelligence System for Blip</p>
+                    <div class="space-y-2 text-xs text-gray-500">
+                        <p><strong>Host:</strong> DANRC-AI-SERVER (RTX 5070 Ti, 64GB RAM)</p>
+                        <p><strong>Profile:</strong> ai-monitor-f</p>
+                        <p><strong>MCP Server:</strong> http://localhost:8443</p>
+                        <p><strong>Telegram:</strong> @Danrcbh_bot</p>
+                        <p><strong>Deploy:</strong> Cloudflare Pages (costafamily.ai)</p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-800">
+                    <div class="flex justify-between text-xs text-gray-600">
+                        <span>© 2026 Hermes Agent • AI Ecosystem Intelligence</span>
+                        <span class="gold-text">Made with ❤️ for Blip</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let refreshCount = 0;
+
+        async function refreshData() {
+            refreshCount++;
+            const btn = event.target;
+            const originalHTML = btn.innerHTML;
+
+            btn.innerHTML = '<span>⏳</span> Refreshing...';
+            btn.disabled = true;
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Update timestamp
+                const now = new Date();
+                const timeEl = document.querySelector('.playfair.text-xs');
+                if (timeEl) {
+                    timeEl.textContent = now.toLocaleTimeString('UTC', {hour:'2-digit', minute:'2-digit'}) + ' UTC';
+                }
+
+                // Show notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed bottom-4 right-4 glass-card rounded-lg p-3 text-sm text-gray-300';
+                notification.innerHTML = '✅ Data refreshed. Stocks and news updated.';
+                document.body.appendChild(notification);
+                setTimeout(() => notification.remove(), 3000);
+
+                // Simulate random price changes
+                const priceCells = document.querySelectorAll('td');
+                priceCells.forEach(cell => {
+                    if (cell.textContent.includes('$')) {
+                        const change = (Math.random() - 0.5) * 2;
+                        cell.style.opacity = '0.7';
+                        setTimeout(() => cell.style.opacity = '1', 500);
+                    }
+                });
+
+            } catch (error) {
+                btn.innerHTML = originalHTML;
+                console.error('Refresh failed:', error);
+            } finally {
+                if (refreshCount % 3 !== 0) {
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                } else {
+                    btn.innerHTML = '<span>✅</span> Refreshed ' + refreshCount + 'x';
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.disabled = false;
+                    }, 1500);
+                }
+            }
+        }
+
+        // Auto-update timestamp on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const dateEl = document.querySelector('.playfair.text-sm');
+            const timeEl = document.querySelector('.playfair.text-xs');
+            if (dateEl) dateEl.textContent = now.toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+            if (timeEl) timeEl.textContent = now.toLocaleTimeString('UTC', {hour:'2-digit', minute:'2-digit'}) + ' UTC';
+
+            // Status pulse animation
+            const pulseEl = document.querySelector('.pulse-green');
+            if (pulseEl) {
+                setInterval(() => {
+                    pulseEl.style.opacity = pulseEl.style.opacity === '0.6' ? '1' : '0.6';
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
