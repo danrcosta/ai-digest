@@ -377,7 +377,9 @@
         // API Configuration - auto-detect backend URL
         const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
             ? 'http://localhost:8443' 
-            : '';
+            : (window.location.hostname === 'ai-digest.costafamily.ai' 
+                ? 'http://100.86.232.77:8443' 
+                : 'http://100.86.232.77:8443');
 
         // Dynamic data containers (populated from API)
         let MARKET_DATA = {};
