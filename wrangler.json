@@ -1,0 +1,6 @@
+{
+  "$schema": "https://github.com/cloudflare/wrangler/raw/main/packages/config/schemas/wrangler-pages.json",
+  "name": "ai-digest",
+  "compatibility_date": "2026-08-21",
+  "pages_build_output_dir": "."
+}

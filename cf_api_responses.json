@@ -1,0 +1,217 @@
+{
+  "accounts": [
+    {
+      "id": "8ec63a92b3427dd90b9562b9f6c81af2",
+      "name": "Zw96v6wxvj@privaterelay.appleid.com's Account",
+      "type": "standard",
+      "settings": {
+        "enforce_twofactor": false,
+        "api_access_enabled": null,
+        "access_approval_expiry": null,
+        "abuse_contact_email": null,
+        "oauth_app_access_enabled": true
+      },
+      "legacy_flags": {
+        "enterprise_zone_quota": {
+          "maximum": 0,
+          "current": 0,
+          "available": 0
+        }
+      },
+      "created_on": "2026-08-20T05:21:22.693460Z"
+    }
+  ],
+  "zones": [],
+  "project": {
+    "result": {
+      "id": "55675f72-9fdf-4b17-b86d-667d89b45861",
+      "name": "ai-digest",
+      "subdomain": "ai-digest-7ds.pages.dev",
+      "domains": [
+        "ai-digest-7ds.pages.dev"
+      ],
+      "build_config": {
+        "web_analytics_tag": null,
+        "web_analytics_token": null
+      },
+      "deployment_configs": {
+        "preview": {
+          "env_vars": null,
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2026-08-21",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        },
+        "production": {
+          "env_vars": null,
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2026-08-21",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        }
+      },
+      "latest_deployment": {
+        "id": "4b185c1f-c16b-40ae-8078-4066a7510877",
+        "short_id": "4b185c1f",
+        "project_id": "55675f72-9fdf-4b17-b86d-667d89b45861",
+        "project_name": "ai-digest",
+        "environment": "production",
+        "url": "https://4b185c1f.ai-digest-7ds.pages.dev",
+        "created_on": "2026-08-21T22:25:18.96242Z",
+        "modified_on": "2026-08-21T22:25:20.081303Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": null,
+          "ended_on": "2026-08-21T22:25:20.081303Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "ad_hoc",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "c3f6e009808f2dc3921fc40315fe456dd724c418",
+            "commit_message": "AI Ecosystem Digest - premium HTML dashboard",
+            "commit_dirty": true
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-08-21T22:25:18.96242Z",
+            "ended_on": null,
+            "status": "active"
+          },
+          {
+            "name": "initialize",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "build",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "deploy",
+            "started_on": null,
+            "ended_on": "2026-08-21T22:25:20.081303Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": null,
+          "destination_dir": null,
+          "build_caching": null,
+          "root_dir": null,
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "env_vars": {},
+        "compatibility_date": "2026-08-21",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "canonical_deployment": {
+        "id": "4b185c1f-c16b-40ae-8078-4066a7510877",
+        "short_id": "4b185c1f",
+        "project_id": "55675f72-9fdf-4b17-b86d-667d89b45861",
+        "project_name": "ai-digest",
+        "environment": "production",
+        "url": "https://4b185c1f.ai-digest-7ds.pages.dev",
+        "created_on": "2026-08-21T22:25:18.96242Z",
+        "modified_on": "2026-08-21T22:25:20.081303Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": null,
+          "ended_on": "2026-08-21T22:25:20.081303Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "ad_hoc",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "c3f6e009808f2dc3921fc40315fe456dd724c418",
+            "commit_message": "AI Ecosystem Digest - premium HTML dashboard",
+            "commit_dirty": true
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-08-21T22:25:18.96242Z",
+            "ended_on": null,
+            "status": "active"
+          },
+          {
+            "name": "initialize",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "build",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "deploy",
+            "started_on": null,
+            "ended_on": "2026-08-21T22:25:20.081303Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": null,
+          "destination_dir": null,
+          "build_caching": null,
+          "root_dir": null,
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "env_vars": {},
+        "compatibility_date": "2026-08-21",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "created_on": "2026-08-21T22:25:09.45578Z",
+      "production_branch": "main",
+      "production_script_name": "pages-worker--18145116-production",
+      "preview_script_name": "pages-worker--18145116-preview",
+      "uses_functions": false,
+      "framework": "",
+      "framework_version": ""
+    },
+    "success": true,
+    "errors": [],
+    "messages": []
+  }
+}
